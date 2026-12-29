@@ -1,0 +1,8 @@
+# INT8: quantization-aware training, ONNX export, TensorRT engines (deyes/deploy).
+-r requirements.txt
+nvidia-modelopt==0.40.0
+onnx==1.19.1
+onnxruntime>=1.22           # export_onnx.py --check
+tensorrt-cu12==10.13.3.9    # fast path; engines built from the exported ONNX files need >= 10.16
+triton==3.5.1
+nvidia-cudnn-cu12==9.10.2.21

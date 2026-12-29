@@ -1,0 +1,15 @@
+# Tested with Python 3.11, CUDA 12.8 and NVIDIA A40.
+# inference and evaluation
+torch==2.9.1
+torchvision==0.24.1
+transformers==4.57.3        # DINOv3 ConvNeXt
+numpy>=1.26
+zarr==3.1.5                 # Noisebase frames
+OpenEXR>=3.3
+piq==0.8.0                  # PSNR, SSIM
+torchmetrics==1.8.2         # LPIPS
+imageio>=2.34
+# training
+bitsandbytes==0.49.0        # 8-bit AdamW
+numcodecs>=0.16
+pyyaml>=6

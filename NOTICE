@@ -1,0 +1,31 @@
+DEYES
+Copyright 2026 The DEYES authors
+
+The DEYES source code is licensed under the Apache License, Version 2.0 (LICENSE).
+The released DEYES model weights are licensed under the DINOv3 License (LICENSES/DINOv3.md); see README, "License".
+
+This product includes software derived from the following third-party works, both
+licensed under the Apache License, Version 2.0 (copy in LICENSE):
+
+1. Noisebase, https://github.com/balintio/noisebase, Copyright 2024 Martin Bálint
+   Modified for DEYES:
+     deyes/train/data.py       from noisebase/loaders/torch/training_sample_v1.py, projective.py, torch/misc.py
+     deyes/projective.py       from noisebase/torch/projective.py
+     deyes/data/nbproj.py      from noisebase/projective.py and noisebase/compression.py
+   The Noisebase datasets are not included; their authors distribute them:
+   https://balint.io/noisebase/datasets/index.html
+
+2. Neural Partitioning Pyramids for Denoising Monte Carlo Renderings (NPPD), https://github.com/balintio/nppd,
+   Copyright 2024 Martin Bálint
+   Modified for DEYES:
+     deyes/pyramid.py          from src/partitioning_pyramid.py
+     deyes/train/loss.py       from src/loss/loss.py
+   The perceptual-loss weights (perceptual_segm.pt) are not included; scripts/download_weights.sh fetches them from NPPD.
+
+The image docs/media/monster_under_the_bed.webp shows the scene "Monster Under The Bed" by Metin Seven, based on 2D concept
+art by Blake Stevenson (https://www.blender.org/download/demo-files/), CC BY; scene adapted, rendered at 4 samples per pixel
+and denoised by DEYES (right half).
+
+The DEYES weights are derivative works of DINOv3 (Meta Platforms, Inc.; DINOv3 ConvNeXt-S / -T
+pretrained backbones, https://github.com/facebookresearch/dinov3), used and distributed under the
+DINOv3 License. DEYES acknowledges the use of DINOv3: O. Siméoni et al., "DINOv3", 2025.

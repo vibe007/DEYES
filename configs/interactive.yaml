@@ -1,0 +1,72 @@
+# DEYES-interactive: causal, reads only the previous frame
+# The recipe of the released checkpoint.  train.py stores it in every checkpoint as `config`.
+
+# network
+cnx_variant: tiny           # DINOv3 ConvNeXt encoder: small | tiny
+cnx_enc_upscale: 2            # learned upsampling of the encoder input
+window_pm3: false              # +-3 frame window, temporal kernels and noise-correlation cue
+l0_hdr_identity: 0.5212       # threshold above which very bright, flat regions pass unfiltered
+
+# input
+mu: 16.0                      # mu-law tonemap
+acc_alpha: 0.5                # accumulator of the noisy input: weight of the history
+geo_tol: 0.05                 # a history sample is valid if its distance agrees within 5 % ...
+geo_ndot: 0.8                 # ... and its normal within this cosine
+spp_cap: 512                  # sample-count plane: 1..spp_cap -> -1..1 (log scale)
+spp_plane_max_train: 128      # larger counts are clamped to this value
+
+# batch: warm rows (sequences with history) and cold rows (single frames), accumulated over micro-batches
+global_batch_size: 64
+batch_size: 16                # rows per micro-batch
+warm_micro: 2                 # the first 2 micro-batches are warm
+spp_choices: {1: 18, 2: 16, 4: 14, 8: 13, 16: 11, 32: 28}     # training sample counts: relative frequency
+
+# optimisation
+steps: 30000
+lr: 0.0014                    # linear warm-up, cosine decay to 0
+warmup_steps: 150
+enc_lr_mult: 0.1              # learning-rate factor of the pretrained encoder stages
+betas: [0.9, 0.95]
+adam_eps: 1.0e-06
+weight_decay: 0.01
+grad_clip: 4.0
+ema_decay: 0.9999
+ema_start: 150
+seed: 7
+
+# loss
+smape_weight: 8.0
+perceptual_weight: 0.1
+slow_band_w: 1.0              # extra SMAPE on warm-row pixels that move 0.25 to 8 pixels, relative to smape_weight
+
+# augmentation (p: probability per row)
+clean_aug: 0.85               # rows with at least clean_aug_min_src samples: shrink the noise to a higher virtual sample count
+clean_aug_min_src: 32
+clean_aug_beta: 0.8
+clean_aug_spps: {64: 7, 128: 6, 256: 4, 512: 2}
+spp_over_p: 0.5               # over-state the sample count by up to 2^spp_over_oct
+spp_over_oct: 3.0
+aov_keep: 0.7                 # keep all auxiliary inputs; otherwise a random subset of depth / normal / albedo / sample count
+aug_cutmix_p: 0.4522774       # cold rows: paste a feathered rectangle of another row
+aug_cutmix_feather: 4.0
+aug_sun_p: 0.1                # cold rows: bright discs
+aug_sun_nmax: 3
+aug_sun_radius: [2.0, 12.0]
+aug_sun_log10: [3.0, 6.0]     # radiance relative to the frame's mean
+aug_sun_edge_p: 0.5           # fraction of discs placed across the image border
+aug_tint_p: 0.4522774         # random colour gain on radiance and albedo, 2^(aug_tint * normal)
+aug_tint: 0.5
+aug_albcorr_p: 0.5            # leak colour noise into the albedo
+aug_lens_p: 0.075             # depth of field
+aug_lens_q: [0.05, 0.6]       # focus distance (depth quantile)
+aug_lens_r90: [1.0, 10.0]     # blur radius (90th percentile, pixels)
+aug_lens_rmax: 16.0
+aug_vol_p: 0.05               # smoke / fire
+aug_nflip_p: 0.05             # face-forward normals
+aug_nflip_thresh: 0.1
+aug_lock_p: 0.4               # warm rows: noise pattern locked to the screen (reused random seeds)
+aug_lock_rho: [0.5, 1.0]      # fraction of locked pixels
+
+# logging
+log_every: 20
+save_every: 1000

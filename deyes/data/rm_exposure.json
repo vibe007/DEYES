@@ -1,0 +1,13 @@
+{
+ "k": {
+  "s1": 0.7263,
+  "s2": 2.4669,
+  "s3": 1.0,
+  "s4": 0.978,
+  "s5": 4.2397,
+  "s6": 2.0666,
+  "s7": 0.286,
+  "s8": 1.3
+ },
+ "note": "per-scene display exposure k of the RenderMan metrics: display = ACES(k x) + gamma 2.2"
+}
